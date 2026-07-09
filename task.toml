@@ -1,27 +1,24 @@
-version = "1.0"
-
-artifacts = "/app/report.json"
+artifacts = ["/app/report.json"]
 
 [task]
 name = "dynamo/log-report"
 description = "Parse an Apache-style access log into a small JSON summary report."
 
 [metadata]
-difficulty = "easy"
 category = "data_processing_and_etl"
-tags = ["data", "json", "parsing", "logs"]
+subcategory = "log_parsing"
+task_objective = "extract_json_metrics_from_log"
+artifact_type = "json_report"
+expert_time_estimate_hours = 0.5
+model_tested = "gpt-4o"
+agent_tested = "oracle"
+difficulty_explanation = "The parsing logic is trivial but requires handling string splits and identifying the path via simple regex or positional splitting."
+solution_explanation = "The solution reads access.log line by line, splits the components to count total rows, accumulate a set of unique IPs, and use a Counter for requested paths, then dumps to JSON."
+verification_explanation = "The verifier loads the output JSON and strictly checks the three calculated metrics against hardcoded ground truth."
 
 [verifier]
 timeout_sec = 120.0
 
-[agent]
-timeout_sec = 120.0
-
 [environment]
-build_timeout_sec = 600.0
-cpus = 1
-memory_mb = 2048
-storage_mb = 10240
-gpus = 0
 allow_internet = false
 mcp_servers = []

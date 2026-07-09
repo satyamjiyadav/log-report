@@ -20,7 +20,6 @@ The file `/app/report.json` must be a single JSON object with exactly these keys
 ## Success criteria
 
 1. The file `/app/report.json` exists and is valid JSON.
-2. `total_requests` is the correct integer count of all log entries.
-3. `unique_ips` is the correct integer count of distinct IP addresses seen.
-4. `top_path` is the string URL path that appears most frequently as the
-   requested resource (e.g. `"/index.html"`).
+2. The key `total_requests` is the correct integer count of all log entries.
+3. The key `unique_ips` is the correct integer count of distinct IP addresses seen.
+4. The key `top_path` is the correct string URL path that appears most frequently.
